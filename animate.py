@@ -19,7 +19,6 @@ Tunables via env:
 import os
 
 import pandas as pd
-import folium
 from folium.plugins import TimestampedGeoJson
 
 import config
@@ -92,7 +91,7 @@ def main():
         print(f"  {mode}: {n} animated vehicles ({START}–{END}, every {INTERVAL_SEC}s)")
 
     center = [df["latitude"].median(), df["longitude"].median()]
-    m = folium.Map(location=center, zoom_start=11, tiles="cartodbpositron")
+    m = gtfs_colors.base_map(center, zoom_start=11)
     gtfs_colors.add_legend(m, used_modes)
     TimestampedGeoJson(
         {"type": "FeatureCollection", "features": features},
