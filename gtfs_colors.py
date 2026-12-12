@@ -31,7 +31,7 @@ import config
 # Positron, still no API key. Both are CORS-open (Access-Control-Allow-Origin: *).
 _ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services"
 BASEMAP_TILES = f"{_ESRI}/Canvas/World_Light_Gray_Base/MapServer/tile/{{z}}/{{y}}/{{x}}"
-BASEMAP_LABELS = f"{_ESRI}/Reference/World_Boundaries_and_Places/MapServer/tile/{{z}}/{{y}}/{{x}}"
+BASEMAP_LABELS = f"{_ESRI}/Canvas/World_Light_Gray_Reference/MapServer/tile/{{z}}/{{y}}/{{x}}"
 BASEMAP_ATTR = "Tiles &copy; Esri"
 
 
