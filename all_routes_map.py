@@ -37,8 +37,8 @@ def main() -> None:
 
     color = colors_for(sorted(j["route_id"].unique()))
 
-    m = folium.Map(location=[df["latitude"].median(), df["longitude"].median()],
-                   zoom_start=10, tiles="cartodbpositron")
+    m = gtfs_colors.base_map([df["latitude"].median(), df["longitude"].median()],
+                             zoom_start=10)
     legend = []
     for rid, g in j.groupby("route_id"):
         trip = g["trip_id_performed"].value_counts().idxmax()  # busiest trip on this route

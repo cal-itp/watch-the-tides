@@ -25,6 +25,26 @@ import pandas as pd
 
 import config
 
+# CARTO retired its keyless "cartodbpositron" tiles -- that endpoint now returns
+# "API KEY REQUIRED" watermark tiles -- so we build maps on Esri's keyless
+# light-gray canvas (a base + a labels overlay) instead. Same clean light look as
+# Positron, still no API key. Both are CORS-open (Access-Control-Allow-Origin: *).
+_ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services"
+BASEMAP_TILES = f"{_ESRI}/Canvas/World_Light_Gray_Base/MapServer/tile/{{z}}/{{y}}/{{x}}"
+BASEMAP_LABELS = f"{_ESRI}/Reference/World_Boundaries_and_Places/MapServer/tile/{{z}}/{{y}}/{{x}}"
+BASEMAP_ATTR = "Tiles &copy; Esri"
+
+
+def base_map(location, zoom_start):
+    """A folium.Map on Esri's keyless light-gray canvas (replaces cartodbpositron)."""
+    import folium
+
+    m = folium.Map(location=location, zoom_start=zoom_start,
+                   tiles=BASEMAP_TILES, attr=BASEMAP_ATTR)
+    folium.TileLayer(BASEMAP_LABELS, attr=BASEMAP_ATTR,
+                     overlay=True, control=False).add_to(m)  # place names on top
+    return m
+
 
 def _gitlab_commit_zip(repo: str, until_date: str) -> bytes:
     """Download the repo's gtfs zip as it was on/before until_date (YYYY-MM-DD)."""
